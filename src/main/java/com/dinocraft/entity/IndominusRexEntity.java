@@ -109,7 +109,7 @@ public class IndominusRexEntity extends Monster implements GeoEntity, DinoNeedsG
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 350.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.30D)
-                .add(Attributes.ATTACK_DAMAGE, 25.0D)
+                .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.ATTACK_KNOCKBACK, 2.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .add(Attributes.FOLLOW_RANGE, 48.0D)
@@ -120,6 +120,8 @@ public class IndominusRexEntity extends Monster implements GeoEntity, DinoNeedsG
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(CAMOUFLAGED, false);
+        this.entityData.define(DRINKING, false);
+        this.entityData.define(EATING, false);
     }
 
     public boolean isCamouflaged() {
@@ -173,11 +175,19 @@ public class IndominusRexEntity extends Monster implements GeoEntity, DinoNeedsG
     }
 
     @Override
-    public void setTarget(LivingEntity target) {
-        super.setTarget(target);
-        if (target != null && this.roarCooldown <= 0) {
-            this.roar();
+    public boolean doHurtTarget(Entity target) {
+        if (!this.level().isClientSide) {
+            this.triggerAnim("main", "attack");
         }
+        if (target instanceof LivingEntity living) {
+            float healthBefore = living.getHealth();
+            boolean hit = super.doHurtTarget(target);
+            if (hit && healthBefore > 2.0F && living.getHealth() <= 0.0F) {
+                living.setHealth(2.0F);
+            }
+            return hit;
+        }
+        return super.doHurtTarget(target);
     }
 
     public void roar() {
