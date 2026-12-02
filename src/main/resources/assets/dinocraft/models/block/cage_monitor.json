@@ -58,3 +58,36 @@
     }
   ]
 }
+
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"}
+      }
+    },
+    {
+      "name": "ekran",
+      "from":,
+      "to":,
+      "faces": {
+        "north": {"uv":, "texture": "#screen"},
+        "east": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#casing"},
+        "down": {"texture": "#casing"}
+      }
+    },
+    {
+      "name": "klawiatura",
+      "from":,
+      "to":,
+      "faces": {
+        "north": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#screen"},
+        "down": {"texture": "#casing"}
+      }
+    }
+  ]
+}
