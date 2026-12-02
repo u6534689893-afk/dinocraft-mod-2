@@ -5,7 +5,7 @@ import com.dinocraft.entity.IndominusRexEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-public class IndominusRexModel extends GeoModel<IndominusRexEntity> {
+public class IndominusRexModel extends DinoGeoModel<IndominusRexEntity> {
     @Override
     public ResourceLocation getModelResource(IndominusRexEntity animatable) {
         return new ResourceLocation(DinoCraft.MODID, "geo/indominus_rex.geo.json");
