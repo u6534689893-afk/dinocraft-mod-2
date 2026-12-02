@@ -5,7 +5,7 @@ import com.dinocraft.entity.BrachiosaurusEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-public class BrachiosaurusModel extends GeoModel<BrachiosaurusEntity> {
+public class BrachiosaurusModel extends DinoGeoModel<BrachiosaurusEntity> {
     @Override
     public ResourceLocation getModelResource(BrachiosaurusEntity animatable) {
         return new ResourceLocation(DinoCraft.MODID, "geo/brachiosaurus.geo.json");
