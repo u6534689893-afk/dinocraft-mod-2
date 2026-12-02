@@ -15,5 +15,7 @@
   "item.dinocraft.utahraptor_spawn_egg": "Utahraptor Spawn Egg",
   "item.dinocraft.indominus_rex_spawn_egg": "Indominus Rex Spawn Egg",
   "item.dinocraft.dna_syringe": "Strzykawka DNA",
-  "block.dinocraft.cage_monitor": "Monitor Klatki"
+  "block.dinocraft.cage_monitor": "Monitor Klatki",
+  "block.dinocraft.incubator_block": "Wylęgarka Jaj",
+  "block.dinocraft.dna_splicer": "Łącznik DNA (Hybrydy)"
 }
