@@ -167,15 +167,6 @@ public class IndominusRexEntity extends Monster implements GeoEntity, DinoNeedsG
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        this.cloakBlockedTicks = CLOAK_BLOCKED_AFTER_HIT_TICKS;
-        if (!this.level().isClientSide) {
-            this.triggerAnim("main", "attack");
-        }
-        return super.doHurtTarget(target);
-    }
-
-    @Override
-    public boolean doHurtTarget(Entity target) {
         if (!this.level().isClientSide) {
             this.triggerAnim("main", "attack");
         }
