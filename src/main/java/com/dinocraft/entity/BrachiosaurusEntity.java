@@ -105,7 +105,6 @@ public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
 
-    @Override
     public float getMaxUpStep() {
         return 2.0F;
     }
