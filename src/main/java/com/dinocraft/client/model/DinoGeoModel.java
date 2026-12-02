@@ -1,0 +1,67 @@
+package com.dinocraft.client.model;
+
+import com.dinocraft.entity.DinoNeedsGoal;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.PathfinderMob;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.model.GeoModel;
+
+public abstract class DinoGeoModel<T extends PathfinderMob & GeoEntity & DinoNeedsGoal.DinoNeedsHandler> extends GeoModel<T> {
+
+    @Override
+    public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
+        super.setCustomAnimations(animatable, instanceId, animationState);
+
+        boolean drinking = false;
+        boolean eating = false;
+        try {
+            drinking = (boolean) animatable.getClass().getMethod("isDrinking").invoke(animatable);
+            eating = (boolean) animatable.getClass().getMethod("isEating").invoke(animatable);
+        } catch (Exception ignored) {
+        }
+
+        if (!drinking && !eating) {
+            return;
+        }
+
+        // Szukamy kości szyi, głowy i szczęki (obsługuje różne warianty nazw w modelach)
+        CoreGeoBone neck1 = findFirstBone("neck1", "neck", "szyja");
+        CoreGeoBone neck2 = findFirstBone("neck2", "neck_upper");
+        CoreGeoBone head = findFirstBone("head", "glowa");
+        CoreGeoBone jaw = findFirstBone("jaw", "lower_jaw", "mouth", "szczeka");
+
+        float time = (animatable.tickCount + animationState.getPartialTick());
+
+        if (drinking) {
+            // Schylenie szyi i głowy mocno w dół do wody + delikatne picie szczęką
+            if (neck1 != null) neck1.setRotX(neck1.getRotX() - 0.55F);
+            if (neck2 != null) neck2.setRotX(neck2.getRotX() - 0.45F);
+            if (head != null) head.setRotX(head.getRotX() + 0.35F);
+            if (jaw != null) {
+                float sip = (Mth.sin(time * 0.45F) + 1.0F) * 0.12F;
+                jaw.setRotX(jaw.getRotX() - sip);
+            }
+        } else if (eating) {
+            // Schylenie szyi do jedzenia + wyraźne otwieranie i zamykanie pyska (kłapanie)
+            if (neck1 != null) neck1.setRotX(neck1.getRotX() - 0.42F);
+            if (neck2 != null) neck2.setRotX(neck2.getRotX() - 0.32F);
+            if (head != null) head.setRotX(head.getRotX() + 0.25F);
+            if (jaw != null) {
+                float chomp = (Mth.sin(time * 0.65F) + 1.0F) * 0.32F;
+                jaw.setRotX(jaw.getRotX() - chomp);
+            }
+        }
+    }
+
+    private CoreGeoBone findFirstBone(String... names) {
+        for (String name : names) {
+            CoreGeoBone bone = this.getAnimationProcessor().getBone(name);
+            if (bone != null) {
+                return bone;
+            }
+        }
+        return null;
+    }
+}
