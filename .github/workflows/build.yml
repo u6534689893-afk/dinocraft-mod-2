@@ -1,99 +1,31 @@
 name: Zbuduj mod DinoCraft
 
 on:
-  workflow_dispatch:
   push:
+    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+
+      - name: Ustaw Jave 17
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v3
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Ustaw Gradle
+        uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.1.1
-      - name: Generuj teksture Blue dla Velociraptora
-        run: |
-          python3 -c '
-          import zlib, struct
-          w, h = 64, 64
-          rows = []
-          for y in range(h):
-              row = bytearray([0])
-              for x in range(w):
-                  if 14 <= y <= 22:
-                      row.extend([42, 133, 168, 255])
-                  elif y > 42:
-                      row.extend([184, 181, 173, 255])
-                  else:
-                      row.extend([74, 85, 94, 255])
-              rows.append(bytes(row))
-          raw = b"".join(rows)
-          def chunk(t, d):
-              return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
-          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
-          open("src/main/resources/assets/dinocraft/textures/entity/velociraptor.png", "wb").write(png)
-          '
-    
-      
-      - name: Generuj tekstury Strzykawki i Monitora
-        run: |
-          mkdir -p src/main/resources/assets/dinocraft/textures/item
-          mkdir -p src/main/resources/assets/dinocraft/textures/block
-          python3 -c '
-          import zlib, struct, os
-          def save_png(path, w, h, fn):
-              rows = []
-              for y in range(h):
-                  row = bytearray([0])
-                  for x in range(w):
-                      row.extend(fn(x, y))
-                  rows.append(bytes(row))
-              raw = b"".join(rows)
-              def chunk(t, d):
-                  return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
-              png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
-              open(path, "wb").write(png)
 
-          # Tekstura Strzykawki DNA (16x16)
-          def syringe(x, y):
-              if x == y and 1 <= x <= 4: return [200, 210, 220, 255]
-              if 5 <= x <= 10 and 5 <= y <= 10 and abs(x - y) <= 2:
-                  return [220, 40, 40, 255] if x >= 7 else [210, 240, 255, 220]
-              if x == y and 11 <= x <= 14: return [120, 130, 140, 255]
-              return [0, 0, 0, 0]
+      - name: Generuj tekstury
+        run: python3 gen_textures.py
 
-          # Tekstura ekranu Monitora Klatki (16x16)
-          def monitor_front(x, y):
-              if x in (0, 15) or y in (0, 15): return [45, 50, 58, 255]
-              if y in (4, 8, 11) and 3 <= x <= 12: return [60, 240, 130, 255]
-              return [12, 32, 22, 255]
-
-          # Tekstura obudowy Monitora Klatki (16x16)
-          def monitor_side(x, y):
-              if x in (0, 15) or y in (0, 15): return [40, 45, 52, 255]
-              return [75, 82, 92, 255]
-
-          save_png("src/main/resources/assets/dinocraft/textures/item/dna_syringe.png", 16, 16, syringe)
-          save_png("src/main/resources/assets/dinocraft/textures/block/cage_monitor_front.png", 16, 16, monitor_front)
-          save_png("src/main/resources/assets/dinocraft/textures/block/cage_monitor_side.png", 16, 16, monitor_side)
-                    def inc_tex(x, y):
-              if 4 <= x <= 11 and 4 <= y <= 11:
-                  return (255, 190, 60, 255)
-              return (60, 75, 85, 255)
-
-          def splicer_tex(x, y):
-              if (x + y) % 4 == 0 and 3 <= x <= 12:
-                  return (190, 70, 240, 255)
-              return (45, 55, 65, 255)
-
-          save_png("src/main/resources/assets/dinocraft/textures/block/incubator_block.png", 16, 16, inc_tex)
-          save_png("src/main/resources/assets/dinocraft/textures/block/dna_splicer.png", 16, 16, splicer_tex)
-                    '
       - name: Build
         run: gradle build --no-daemon
 
@@ -102,4 +34,3 @@ jobs:
         with:
           name: dinocraft-jar
           path: build/libs/*.jar
-
