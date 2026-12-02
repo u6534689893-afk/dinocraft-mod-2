@@ -1,5 +1,6 @@
 package com.dinocraft.client.model;
 
+import com.dinocraft.entity.DinoBiology;
 import com.dinocraft.entity.DinoNeedsGoal;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.PathfinderMob;
