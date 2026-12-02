@@ -10,6 +10,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import com.dinocraft.block.DnaSplicerBlock;
+import com.dinocraft.block.IncubatorBlock;
 
 import java.util.function.Supplier;
 
@@ -22,6 +24,18 @@ public class ModBlocks {
                     .strength(3.0F)
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 7)));
+    
+    public static final RegistryObject<Block> INCUBATOR_BLOCK = registerBlock("incubator_block",
+            () -> new IncubatorBlock(BlockBehaviour.Properties.of()
+                    .strength(3.0F)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 12)));
+
+    public static final RegistryObject<Block> DNA_SPLICER = registerBlock("dna_splicer",
+            () -> new DnaSplicerBlock(BlockBehaviour.Properties.of()
+                    .strength(3.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 8)));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
