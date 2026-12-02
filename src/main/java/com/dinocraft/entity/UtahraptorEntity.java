@@ -74,7 +74,6 @@ public class UtahraptorEntity extends Monster implements GeoEntity {
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Animal.class, true));
     }
 
-    @Override
     public float getMaxUpStep() {
         return 1.1F;
     }
