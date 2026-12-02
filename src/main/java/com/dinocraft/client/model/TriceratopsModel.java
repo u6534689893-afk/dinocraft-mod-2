@@ -5,7 +5,7 @@ import com.dinocraft.entity.TriceratopsEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-public class TriceratopsModel extends GeoModel<TriceratopsEntity> {
+public class TriceratopsModel extends DinoGeoModel<TriceratopsEntity> {
     @Override
     public ResourceLocation getModelResource(TriceratopsEntity animatable) {
         return new ResourceLocation(DinoCraft.MODID, "geo/triceratops.geo.json");
