@@ -73,7 +73,6 @@ public class TRexEntity extends Monster implements GeoEntity {
                 .add(Attributes.ARMOR, 6.0D);
     }
 
-    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new RoarGoal(this));
