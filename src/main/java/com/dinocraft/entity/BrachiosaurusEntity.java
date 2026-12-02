@@ -64,13 +64,6 @@ public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity, Din
             SynchedEntityData.defineId(BrachiosaurusEntity.class, EntityDataSerializers.BOOLEAN);
     private int handEatTicks = 0;
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(DRINKING, false);
-        this.entityData.define(EATING, false);
-    }
-
     public boolean isDrinking() { return this.entityData.get(DRINKING); }
     @Override
     public void setDrinking(boolean drinking) { this.entityData.set(DRINKING, drinking); }
@@ -107,6 +100,8 @@ public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity, Din
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SADDLED, false);
+        this.entityData.define(DRINKING, false);
+        this.entityData.define(EATING, false);
     }
 
     @Override
