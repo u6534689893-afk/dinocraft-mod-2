@@ -1,5 +1,6 @@
 package com.dinocraft.entity;
 
+import com.dinocraft.network.DinoSyncPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.PathfinderMob;
