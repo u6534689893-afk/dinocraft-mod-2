@@ -5,7 +5,7 @@ import com.dinocraft.entity.VelociraptorEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-public class VelociraptorModel extends GeoModel<VelociraptorEntity> {
+public class VelociraptorModel extends DinoGeoModel<VelociraptorEntity> {
     @Override
     public ResourceLocation getModelResource(VelociraptorEntity animatable) {
         return new ResourceLocation(DinoCraft.MODID, "geo/velociraptor.geo.json");
