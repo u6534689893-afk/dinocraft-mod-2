@@ -13,5 +13,7 @@
   "entity.dinocraft.utahraptor": "Utahraptor",
   "entity.dinocraft.indominus_rex": "Indominus Rex",
   "item.dinocraft.utahraptor_spawn_egg": "Utahraptor Spawn Egg",
-  "item.dinocraft.indominus_rex_spawn_egg": "Indominus Rex Spawn Egg"
+  "item.dinocraft.indominus_rex_spawn_egg": "Indominus Rex Spawn Egg",
+  "item.dinocraft.dna_syringe": "Strzykawka DNA",
+  "block.dinocraft.cage_monitor": "Monitor Klatki"
 }
