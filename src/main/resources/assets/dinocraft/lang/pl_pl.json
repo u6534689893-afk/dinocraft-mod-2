@@ -13,5 +13,7 @@
   "entity.dinocraft.utahraptor": "Utahraptor",
   "entity.dinocraft.indominus_rex": "Indominus Rex",
   "item.dinocraft.utahraptor_spawn_egg": "Jajo przyzywające: Utahraptor",
-  "item.dinocraft.indominus_rex_spawn_egg": "Jajo przyzywające: Indominus Rex"
+  "item.dinocraft.indominus_rex_spawn_egg": "Jajo przyzywające: Indominus Rex",
+  "item.dinocraft.dna_syringe": "Strzykawka DNA",
+  "block.dinocraft.cage_monitor": "Monitor Klatki"
 }
