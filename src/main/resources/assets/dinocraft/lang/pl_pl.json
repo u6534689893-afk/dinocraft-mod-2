@@ -1,0 +1,17 @@
+{
+  "itemGroup.dinocraft": "DinoCraft",
+  "entity.dinocraft.trex": "Tyranozaur Rex",
+  "entity.dinocraft.brachiosaurus": "Brachiozaur",
+  "item.dinocraft.trex_tooth": "Ząb T-Rexa",
+  "item.dinocraft.raw_dino_meat": "Surowe mięso dinozaura",
+  "item.dinocraft.trex_spawn_egg": "Jajo przyzywające: Tyranozaur Rex",
+  "item.dinocraft.brachiosaurus_spawn_egg": "Jajo przyzywające: Brachiozaur",
+  "entity.dinocraft.triceratops": "Triceratops",
+  "entity.dinocraft.velociraptor": "Welociraptor",
+  "item.dinocraft.triceratops_spawn_egg": "Jajo przyzywające: Triceratops",
+  "item.dinocraft.velociraptor_spawn_egg": "Jajo przyzywające: Welociraptor",
+  "entity.dinocraft.utahraptor": "Utahraptor",
+  "entity.dinocraft.indominus_rex": "Indominus Rex",
+  "item.dinocraft.utahraptor_spawn_egg": "Jajo przyzywające: Utahraptor",
+  "item.dinocraft.indominus_rex_spawn_egg": "Jajo przyzywające: Indominus Rex"
+}

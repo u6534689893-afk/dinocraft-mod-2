@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": ["minecraft:plains","minecraft:sunflower_plains"],
+  "spawners": {
+    "type": "dinocraft:triceratops",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

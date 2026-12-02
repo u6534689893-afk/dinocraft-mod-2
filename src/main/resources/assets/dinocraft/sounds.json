@@ -1,0 +1,132 @@
+{
+  "trex_roar": {
+    "sounds": [
+      "dinocraft:entity/trex_roar"
+    ]
+  },
+  "trex_ambient": {
+    "sounds": [
+      "dinocraft:entity/trex_ambient"
+    ]
+  },
+  "trex_hurt": {
+    "sounds": [
+      "dinocraft:entity/trex_hurt"
+    ]
+  },
+  "trex_death": {
+    "sounds": [
+      "dinocraft:entity/trex_death"
+    ]
+  },
+  "trex_step": {
+    "sounds": [
+      "dinocraft:entity/trex_step"
+    ]
+  },
+  "brachio_call": {
+    "sounds": [
+      "dinocraft:entity/brachio_call"
+    ]
+  },
+  "brachio_hurt": {
+    "sounds": [
+      "dinocraft:entity/brachio_hurt"
+    ]
+  },
+  "brachio_death": {
+    "sounds": [
+      "dinocraft:entity/brachio_death"
+    ]
+  },
+  "brachio_step": {
+    "sounds": [
+      "dinocraft:entity/brachio_step"
+    ]
+  },
+  "triceratops_call": {
+    "sounds": [
+      "dinocraft:entity/triceratops_call"
+    ]
+  },
+  "triceratops_hurt": {
+    "sounds": [
+      "dinocraft:entity/triceratops_hurt"
+    ]
+  },
+  "triceratops_death": {
+    "sounds": [
+      "dinocraft:entity/triceratops_death"
+    ]
+  },
+  "triceratops_step": {
+    "sounds": [
+      "dinocraft:entity/triceratops_step"
+    ]
+  },
+  "raptor_hiss": {
+    "sounds": [
+      "dinocraft:entity/raptor_hiss"
+    ]
+  },
+  "raptor_hurt": {
+    "sounds": [
+      "dinocraft:entity/raptor_hurt"
+    ]
+  },
+  "raptor_death": {
+    "sounds": [
+      "dinocraft:entity/raptor_death"
+    ]
+  },
+  "raptor_step": {
+    "sounds": [
+      "dinocraft:entity/raptor_step"
+    ]
+  },
+  "utahraptor_hiss": {
+    "sounds": [
+      "dinocraft:entity/utahraptor_hiss"
+    ]
+  },
+  "utahraptor_hurt": {
+    "sounds": [
+      "dinocraft:entity/utahraptor_hurt"
+    ]
+  },
+  "utahraptor_death": {
+    "sounds": [
+      "dinocraft:entity/utahraptor_death"
+    ]
+  },
+  "utahraptor_step": {
+    "sounds": [
+      "dinocraft:entity/utahraptor_step"
+    ]
+  },
+  "indominus_roar": {
+    "sounds": [
+      "dinocraft:entity/indominus_roar"
+    ]
+  },
+  "indominus_ambient": {
+    "sounds": [
+      "dinocraft:entity/indominus_ambient"
+    ]
+  },
+  "indominus_hurt": {
+    "sounds": [
+      "dinocraft:entity/indominus_hurt"
+    ]
+  },
+  "indominus_death": {
+    "sounds": [
+      "dinocraft:entity/indominus_death"
+    ]
+  },
+  "indominus_step": {
+    "sounds": [
+      "dinocraft:entity/indominus_step"
+    ]
+  }
+}

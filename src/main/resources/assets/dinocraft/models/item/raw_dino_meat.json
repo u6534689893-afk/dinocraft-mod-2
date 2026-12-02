@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "dinocraft:item/raw_dino_meat" } }
