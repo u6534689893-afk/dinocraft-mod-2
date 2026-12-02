@@ -39,8 +39,7 @@ jobs:
           open("src/main/resources/assets/dinocraft/textures/entity/velociraptor.png", "wb").write(png)
           '
     
-      - name: Build
-        run: gradle build --no-daemon
+      
       - name: Generuj tekstury Strzykawki i Monitora
         run: |
           mkdir -p src/main/resources/assets/dinocraft/textures/item
@@ -82,9 +81,13 @@ jobs:
           save_png("src/main/resources/assets/dinocraft/textures/item/dna_syringe.png", 16, 16, syringe)
           save_png("src/main/resources/assets/dinocraft/textures/block/cage_monitor_front.png", 16, 16, monitor_front)
           save_png("src/main/resources/assets/dinocraft/textures/block/cage_monitor_side.png", 16, 16, monitor_side)
-          '
+                    '
+      - name: Build
+        run: gradle build --no-daemon
+
       - name: Zapisz gotowy plik .jar
         uses: actions/upload-artifact@v4
         with:
           name: dinocraft-jar
           path: build/libs/*.jar
+
