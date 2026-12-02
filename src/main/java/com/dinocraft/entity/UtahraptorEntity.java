@@ -52,6 +52,31 @@ public class UtahraptorEntity extends Monster implements GeoEntity, DinoNeedsGoa
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.utahraptor.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.utahraptor.run");
     private static final RawAnimation ATTACK = RawAnimation.begin().then("animation.utahraptor.attack", Animation.LoopType.PLAY_ONCE);
+        private static final EntityDataAccessor<Boolean> DRINKING =
+            SynchedEntityData.defineId(UtahraptorEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> EATING =
+            SynchedEntityData.defineId(UtahraptorEntity.class, EntityDataSerializers.BOOLEAN);
+    private int handEatTicks = 0;
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DRINKING, false);
+        this.entityData.define(EATING, false);
+    }
+
+    public boolean isDrinking() { return this.entityData.get(DRINKING); }
+    @Override
+    public void setDrinking(boolean drinking) { this.entityData.set(DRINKING, drinking); }
+
+    public boolean isEating() { return this.entityData.get(EATING) || this.handEatTicks > 0; }
+    @Override
+    public void setEating(boolean eating) { this.entityData.set(EATING, eating); }
+
+    @Override
+    public boolean isBusyWithAction() {
+        return this.getTarget() != null || this.handEatTicks > 0;
+    }
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
