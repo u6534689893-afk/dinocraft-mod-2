@@ -53,7 +53,7 @@ import java.util.Set;
 import java.util.EnumSet;
 import java.util.List;
 
-public class TRexEntity extends Monster implements GeoEntity {
+public class TRexEntity extends Monster implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.trex.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.trex.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.trex.run");
