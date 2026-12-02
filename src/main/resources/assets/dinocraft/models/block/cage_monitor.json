@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "dinocraft:block/cage_monitor_side",
+    "north": "dinocraft:block/cage_monitor_front",
+    "south": "dinocraft:block/cage_monitor_side",
+    "east": "dinocraft:block/cage_monitor_side",
+    "west": "dinocraft:block/cage_monitor_side",
+    "up": "dinocraft:block/cage_monitor_side",
+    "down": "dinocraft:block/cage_monitor_side"
+  }
+}
