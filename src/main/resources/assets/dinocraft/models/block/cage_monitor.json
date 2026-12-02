@@ -1,12 +1,60 @@
 {
-  "parent": "block/cube",
+  "parent": "block/block",
   "textures": {
     "particle": "dinocraft:block/cage_monitor_side",
-    "north": "dinocraft:block/cage_monitor_front",
-    "south": "dinocraft:block/cage_monitor_side",
-    "east": "dinocraft:block/cage_monitor_side",
-    "west": "dinocraft:block/cage_monitor_side",
-    "up": "dinocraft:block/cage_monitor_side",
-    "down": "dinocraft:block/cage_monitor_side"
-  }
+    "casing": "dinocraft:block/cage_monitor_side",
+    "screen": "dinocraft:block/cage_monitor_front"
+  },
+  "elements": [
+    {
+      "name": "podstawka",
+      "from":,
+      "to":,
+      "faces": {
+        "north": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#casing"},
+        "down": {"texture": "#casing"}
+      }
+    },
+    {
+      "name": "nozka",
+      "from":,
+      "to":,
+      "faces": {
+        "north": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"}
+      }
+    },
+    {
+      "name": "ekran",
+      "from":,
+      "to":,
+      "faces": {
+        "north": {"uv":, "texture": "#screen"},
+        "east": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#casing"},
+        "down": {"texture": "#casing"}
+      }
+    },
+    {
+      "name": "klawiatura",
+      "from":,
+      "to":,
+      "faces": {
+        "north": {"texture": "#casing"},
+        "east": {"texture": "#casing"},
+        "south": {"texture": "#casing"},
+        "west": {"texture": "#casing"},
+        "up": {"texture": "#screen"},
+        "down": {"texture": "#casing"}
+      }
+    }
+  ]
 }
