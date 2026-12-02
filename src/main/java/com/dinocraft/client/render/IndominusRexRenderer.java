@@ -10,9 +10,13 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 public class IndominusRexRenderer extends GeoEntityRenderer<IndominusRexEntity> {
-    private static final float CAMOUFLAGE_ALPHA = 0.06F;
+    private static final float CAMOUFLAGE_ALPHA = 1.0F;
 
     public IndominusRexRenderer(EntityRendererProvider.Context context) {
         super(context, new IndominusRexModel());
@@ -25,7 +29,7 @@ public class IndominusRexRenderer extends GeoEntityRenderer<IndominusRexEntity> 
         if (animatable.isCamouflaged()) {
             return RenderType.entityTranslucent(texture);
         }
-        return super.getRenderType(animatable, texture, bufferSource, partialTick);
+        return RenderType.entityCutoutNoCull(texture);
     }
 
     @Override
