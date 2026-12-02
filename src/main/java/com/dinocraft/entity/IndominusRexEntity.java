@@ -117,7 +117,6 @@ public class IndominusRexEntity extends Monster implements GeoEntity {
                 target -> !(target instanceof IndominusRexEntity) && !(target instanceof ArmorStand)));
     }
 
-    @Override
     public float getMaxUpStep() {
         return 2.0F;
     }
