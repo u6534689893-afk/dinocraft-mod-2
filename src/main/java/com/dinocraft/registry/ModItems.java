@@ -7,6 +7,7 @@ import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import com.dinocraft.item.DnaSyringeItem;
 
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
@@ -36,4 +37,6 @@ public class ModItems {
 
     public static final RegistryObject<Item> INDOMINUS_REX_SPAWN_EGG = ITEMS.register("indominus_rex_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.INDOMINUS_REX, 0xD8D8D8, 0xA01010, new Item.Properties()));
+    public static final RegistryObject<Item> DNA_SYRINGE = ITEMS.register("dna_syringe",
+            () -> new DnaSyringeItem(new Item.Properties().stacksTo(1)));
 }
