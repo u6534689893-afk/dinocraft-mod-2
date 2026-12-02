@@ -138,6 +138,9 @@ public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity, Din
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6D));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(3, new DinoNeedsGoal(this,
+                Set.of(Items.APPLE, Items.WHEAT, Items.CARROT, Items.MELON_SLICE, Items.OAK_LEAVES),
+                2.5D, 1.5D));
     }
 
     public float getMaxUpStep() {
