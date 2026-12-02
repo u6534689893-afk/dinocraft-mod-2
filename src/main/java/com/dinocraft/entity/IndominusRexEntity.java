@@ -70,6 +70,24 @@ public class IndominusRexEntity extends Monster implements GeoEntity, DinoNeedsG
 
     private static final EntityDataAccessor<Boolean> CAMOUFLAGED =
             SynchedEntityData.defineId(IndominusRexEntity.class, EntityDataSerializers.BOOLEAN);
+        private static final EntityDataAccessor<Boolean> DRINKING =
+            SynchedEntityData.defineId(IndominusRexEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> EATING =
+            SynchedEntityData.defineId(IndominusRexEntity.class, EntityDataSerializers.BOOLEAN);
+    private int handEatTicks = 0;
+
+    public boolean isDrinking() { return this.entityData.get(DRINKING); }
+    @Override
+    public void setDrinking(boolean drinking) { this.entityData.set(DRINKING, drinking); }
+
+    public boolean isEating() { return this.entityData.get(EATING) || this.handEatTicks > 0; }
+    @Override
+    public void setEating(boolean eating) { this.entityData.set(EATING, eating); }
+
+    @Override
+    public boolean isBusyWithAction() {
+        return this.getTarget() != null || this.handEatTicks > 0;
+    }
 
     private static final double CLOAK_BREAK_DISTANCE_SQR = 7.0D * 7.0D;
     private static final int CLOAK_BLOCKED_AFTER_HIT_TICKS = 100;
