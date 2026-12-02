@@ -67,6 +67,31 @@ public class VelociraptorEntity extends TamableAnimal implements GeoEntity, Dino
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.velociraptor.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.velociraptor.run");
     private static final RawAnimation ATTACK = RawAnimation.begin().then("animation.velociraptor.attack", Animation.LoopType.PLAY_ONCE);
+    private static final EntityDataAccessor<Boolean> DRINKING =
+            SynchedEntityData.defineId(VelociraptorEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> EATING =
+            SynchedEntityData.defineId(VelociraptorEntity.class, EntityDataSerializers.BOOLEAN);
+    private int handEatTicks = 0;
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DRINKING, false);
+        this.entityData.define(EATING, false);
+    }
+
+    public boolean isDrinking() { return this.entityData.get(DRINKING); }
+    @Override
+    public void setDrinking(boolean drinking) { this.entityData.set(DRINKING, drinking); }
+
+    public boolean isEating() { return this.entityData.get(EATING) || this.handEatTicks > 0; }
+    @Override
+    public void setEating(boolean eating) { this.entityData.set(EATING, eating); }
+
+    @Override
+    public boolean isBusyWithAction() {
+        return this.getTarget() != null || this.handEatTicks > 0;
+    }
 
     private static final double PACK_RANGE = 16.0D;
 
