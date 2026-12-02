@@ -14,6 +14,13 @@ public abstract class DinoGeoModel<T extends PathfinderMob & GeoEntity & DinoNee
     @Override
     public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
+                float scale = DinoBiology.getGrowthScale(animatable);
+        CoreGeoBone root = findFirstBone("body", "root", "pelvis");
+        if (root != null) {
+            root.setScaleX(scale);
+            root.setScaleY(scale);
+            root.setScaleZ(scale);
+        }
 
         boolean drinking = false;
         boolean eating = false;
