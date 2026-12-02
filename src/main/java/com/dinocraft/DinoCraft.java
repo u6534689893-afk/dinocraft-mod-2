@@ -1,5 +1,6 @@
 package com.dinocraft;
 
+import com.dinocraft.registry.ModBlocks;
 import com.dinocraft.registry.ModEntities;
 import com.dinocraft.registry.ModItems;
 import com.dinocraft.registry.ModSounds;
