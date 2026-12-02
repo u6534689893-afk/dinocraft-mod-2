@@ -16,6 +16,29 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.1.1
+      - name: Generuj teksture Blue dla Velociraptora
+        run: |
+          python3 -c '
+          import zlib, struct
+          w, h = 64, 64
+          rows = []
+          for y in range(h):
+              row = bytearray([0])
+              for x in range(w):
+                  if 14 <= y <= 22:
+                      row.extend([42, 133, 168, 255])
+                  elif y > 42:
+                      row.extend([184, 181, 173, 255])
+                  else:
+                      row.extend([74, 85, 94, 255])
+              rows.append(bytes(row))
+          raw = b"".join(rows)
+          def chunk(t, d):
+              return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+          open("src/main/resources/assets/dinocraft/textures/entity/velociraptor.png", "wb").write(png)
+          '
+    
       - name: Build
         run: gradle build --no-daemon
       - name: Zapisz gotowy plik .jar
