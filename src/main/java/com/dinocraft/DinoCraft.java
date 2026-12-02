@@ -18,5 +18,6 @@ public class DinoCraft {
         ModItems.ITEMS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModTabs.TABS.register(modBus);
+        ModBlocks.BLOCKS.register(modBus);
     }
 }
