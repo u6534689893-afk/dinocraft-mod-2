@@ -55,7 +55,7 @@ import java.util.Set;
 
 import java.util.EnumSet;
 
-public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity {
+public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.brachiosaurus.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.brachiosaurus.walk");
 
