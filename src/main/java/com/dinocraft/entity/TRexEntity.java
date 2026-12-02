@@ -87,7 +87,6 @@ public class TRexEntity extends Monster implements GeoEntity {
                 target -> !(target instanceof TRexEntity) && !(target instanceof Monster)));
     }
 
-    @Override
     public float getMaxUpStep() {
         return 1.5F;
     }
