@@ -61,7 +61,7 @@ import java.util.Set;
 
 import java.util.List;
 
-public class IndominusRexEntity extends Monster implements GeoEntity {
+public class IndominusRexEntity extends Monster implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.indominus_rex.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.indominus_rex.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.indominus_rex.run");
