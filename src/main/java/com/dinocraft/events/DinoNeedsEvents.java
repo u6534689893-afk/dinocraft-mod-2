@@ -1,5 +1,6 @@
 package com.dinocraft.events;
 
+import com.dinocraft.entity.DinoBiology;
 import com.dinocraft.entity.DinoNeedsGoal;
 import com.dinocraft.registry.ModItems;
 import net.minecraft.sounds.SoundEvents;
@@ -28,6 +29,14 @@ public class DinoNeedsEvents {
     public static void onDinoTick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
         if (!entity.level().isClientSide && entity instanceof DinoNeedsGoal.DinoNeedsHandler handler) {
+        if (entity instanceof PathfinderMob dino) {
+                String species = dino.getType().getDescription().getString();
+                float adultW = species.contains("Brachio") ? 45000.0F : (species.contains("Rex") || species.contains("Indominus") ? 7500.0F : 350.0F);
+                DinoBiology.initIfNeeded(dino, species, 10.0F, adultW);
+                boolean eating = HAND_EAT_TIMERS.containsKey(dino);
+                DinoBiology.tickBiology(dino, eating, false);
+            }
+
             Integer ticks = HAND_EAT_TIMERS.get(entity);
             if (ticks != null) {
                 if (ticks > 1) {
