@@ -8,6 +8,7 @@ import com.dinocraft.registry.ModTabs;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import com.dinocraft.network.DinoSyncPacket;
 
 @Mod(DinoCraft.MODID)
 public class DinoCraft {
