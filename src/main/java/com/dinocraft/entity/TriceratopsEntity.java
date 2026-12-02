@@ -46,7 +46,7 @@ import java.util.Set;
 import java.util.Comparator;
 import java.util.List;
 
-public class TriceratopsEntity extends PathfinderMob implements GeoEntity {
+public class TriceratopsEntity extends PathfinderMob implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.triceratops.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.triceratops.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.triceratops.run");
