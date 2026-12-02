@@ -58,6 +58,31 @@ import java.util.EnumSet;
 public class BrachiosaurusEntity extends TamableAnimal implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.brachiosaurus.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.brachiosaurus.walk");
+        private static final EntityDataAccessor<Boolean> DRINKING =
+            SynchedEntityData.defineId(BrachiosaurusEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> EATING =
+            SynchedEntityData.defineId(BrachiosaurusEntity.class, EntityDataSerializers.BOOLEAN);
+    private int handEatTicks = 0;
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DRINKING, false);
+        this.entityData.define(EATING, false);
+    }
+
+    public boolean isDrinking() { return this.entityData.get(DRINKING); }
+    @Override
+    public void setDrinking(boolean drinking) { this.entityData.set(DRINKING, drinking); }
+
+    public boolean isEating() { return this.entityData.get(EATING) || this.handEatTicks > 0; }
+    @Override
+    public void setEating(boolean eating) { this.entityData.set(EATING, eating); }
+
+    @Override
+    public boolean isBusyWithAction() {
+        return this.getTarget() != null || this.handEatTicks > 0;
+    }
 
     private static final EntityDataAccessor<Boolean> SADDLED =
             SynchedEntityData.defineId(BrachiosaurusEntity.class, EntityDataSerializers.BOOLEAN);
