@@ -81,8 +81,18 @@ jobs:
           save_png("src/main/resources/assets/dinocraft/textures/item/dna_syringe.png", 16, 16, syringe)
           save_png("src/main/resources/assets/dinocraft/textures/block/cage_monitor_front.png", 16, 16, monitor_front)
           save_png("src/main/resources/assets/dinocraft/textures/block/cage_monitor_side.png", 16, 16, monitor_side)
-          save_png("src/main/resources/assets/dinocraft/textures/block/incubator_block.png", 16, 16, lambda x, y: [255, 190, 60, 255] if 4 <= x <= 11 and 4 <= y <= 11 else)
-          save_png("src/main/resources/assets/dinocraft/textures/block/dna_splicer.png", 16, 16, lambda x, y: [190, 70, 240, 255] if (x + y) % 4 == 0 and 3 <= x <= 12 else)
+                    def inc_tex(x, y):
+              if 4 <= x <= 11 and 4 <= y <= 11:
+                  return (255, 190, 60, 255)
+              return (60, 75, 85, 255)
+
+          def splicer_tex(x, y):
+              if (x + y) % 4 == 0 and 3 <= x <= 12:
+                  return (190, 70, 240, 255)
+              return (45, 55, 65, 255)
+
+          save_png("src/main/resources/assets/dinocraft/textures/block/incubator_block.png", 16, 16, inc_tex)
+          save_png("src/main/resources/assets/dinocraft/textures/block/dna_splicer.png", 16, 16, splicer_tex)
                     '
       - name: Build
         run: gradle build --no-daemon
