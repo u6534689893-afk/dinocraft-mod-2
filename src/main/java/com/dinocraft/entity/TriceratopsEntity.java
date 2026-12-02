@@ -75,7 +75,6 @@ public class TriceratopsEntity extends PathfinderMob implements GeoEntity {
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers(TriceratopsEntity.class));
     }
 
-    @Override
     public float getMaxUpStep() {
         return 1.25F;
     }
