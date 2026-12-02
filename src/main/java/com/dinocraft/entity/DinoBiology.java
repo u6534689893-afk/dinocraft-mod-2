@@ -47,13 +47,14 @@ public class DinoBiology {
 
             data.putFloat("AgeDays", age);
             data.putFloat("Hunger", hunger);
+            DinoSyncPacket.syncToClients(dino, age, data.getFloat("AdultWeight"));
         }
     }
 
     public static float getGrowthScale(PathfinderMob dino) {
         float age = dino.getPersistentData().getFloat("AgeDays");
         // Wiek 0 = 0.35x wielkości (pisklę), wiek >= 10 dni = 1.0x (dorosły)
-        float progress = Math.min(1.0F, Math.max(0.0F, age / 10.0F));
+        float progress = Math.min(1.0F, Math.max(0.0F, age / 40.0F));
         return 0.35F + (0.65F * progress);
     }
 
