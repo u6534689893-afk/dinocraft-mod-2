@@ -21,5 +21,6 @@ public class DinoCraft {
         ModSounds.SOUNDS.register(modBus);
         ModTabs.TABS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
+        DinoSyncPacket.register();
     }
 }
