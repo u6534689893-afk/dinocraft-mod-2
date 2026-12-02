@@ -47,7 +47,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import java.util.Set;
 
-public class UtahraptorEntity extends Monster implements GeoEntity {
+public class UtahraptorEntity extends Monster implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.utahraptor.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.utahraptor.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.utahraptor.run");
