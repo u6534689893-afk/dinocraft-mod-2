@@ -61,7 +61,8 @@ import java.util.Set;
 import java.util.EnumSet;
 import java.util.List;
 
-public class VelociraptorEntity extends TamableAnimal implements GeoEntity {
+public class VelociraptorEntity extends TamableAnimal implements GeoEntity, DinoNeedsGoal.DinoNeedsHandler {
+
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.velociraptor.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.velociraptor.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.velociraptor.run");
