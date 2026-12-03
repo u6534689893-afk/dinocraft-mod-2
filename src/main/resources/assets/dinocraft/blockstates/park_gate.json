@@ -1,0 +1,1 @@
+{ "variants": { "open=false": { "model": "dinocraft:block/park_gate" }, "open=true": { "model": "dinocraft:block/park_gate_open" } } }
