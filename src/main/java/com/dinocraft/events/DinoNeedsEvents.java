@@ -1,5 +1,12 @@
 package com.dinocraft.events;
 
+import com.dinocraft.client.gui.GyrosphereDashboardScreen;
+import com.dinocraft.client.gui.JeepDashboardScreen;
+import com.dinocraft.entity.vehicle.GyrosphereEntity;
+import com.dinocraft.entity.vehicle.JpJeepEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraft.world.entity.Entity;
 import java.util.UUID;
 import com.dinocraft.item.RedFlareItem;
@@ -136,6 +143,21 @@ public class DinoNeedsEvents {
     public static void onWorldTick(TickEvent.LevelTickEvent event) {
         if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel serverLevel) {
             RedFlareItem.tickActiveFlares(serverLevel);
+         @SubscribeEvent
+    public static void onRightClickEmptyInVehicle(PlayerInteractEvent.RightClickEmpty event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide) {
+            if (player.getVehicle() instanceof JpJeepEntity jeep) {
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                        Minecraft.getInstance().setScreen(new JeepDashboardScreen(jeep))
+                );
+            } else if (player.getVehicle() instanceof GyrosphereEntity gyro) {
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                        Minecraft.getInstance().setScreen(new GyrosphereDashboardScreen(gyro))
+                );
+            }
+        }
+    }
         }
     }
 }
