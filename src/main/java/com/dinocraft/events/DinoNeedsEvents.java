@@ -32,23 +32,24 @@ public class DinoNeedsEvents {
     @SubscribeEvent
     public static void onDinoTick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
+                int sleep = entity.getPersistentData().getInt("SleepTicks");
+        if (sleep > 0) {
+            entity.getPersistentData().putInt("SleepTicks", sleep - 1);
+            if (!entity.level().isClientSide && entity instanceof PathfinderMob mob) {
+                mob.setTarget(null);
+                mob.setLastHurtByMob(null);
+                mob.getNavigation().stop();
+                mob.setDeltaMovement(0, mob.getDeltaMovement().y, 0);
+            }
+            return;
+        }
         if (!entity.level().isClientSide && entity instanceof DinoNeedsGoal.DinoNeedsHandler handler) {
         if (entity instanceof PathfinderMob dino) {
                 String species = dino.getType().getDescription().getString();
                 float adultW = species.contains("Brachio") ? 45000.0F : (species.contains("Rex") || species.contains("Indominus") ? 7500.0F : 350.0F);
                 DinoBiology.initIfNeeded(dino, species, 10.0F, adultW);
                 boolean eating = HAND_EAT_TIMERS.containsKey(dino);
-                DinoBiology.tickBiology(dino, eating, false);
-                            int sleep = dino.getPersistentData().getInt("SleepTicks");
-                if (sleep > 0) {
-                    dino.getPersistentData().putInt("SleepTicks", sleep - 1);
-                    dino.setTarget(null);
-                    dino.getNavigation().stop();
-                    if (sleep % 10 == 1) {
-                        DinoSyncPacket.syncToClients(dino, DinoBiology.getAgeDays(dino), dino.getPersistentData().getFloat("AdultWeight"), sleep - 1);
-                    }
-                    return;
-                }
+                DinoBiology.tickBiology(dino, eating, false)
             }
 
             Integer ticks = HAND_EAT_TIMERS.get(entity);
