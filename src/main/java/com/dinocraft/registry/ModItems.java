@@ -1,5 +1,8 @@
 package com.dinocraft.registry;
 
+import com.dinocraft.item.RedFlareItem;
+import com.dinocraft.item.ShockProdItem;
+import com.dinocraft.item.TranqRifleItem;
 import com.dinocraft.item.LaserPointerItem;
 import com.dinocraft.DinoCraft;
 import net.minecraft.world.food.FoodProperties;
