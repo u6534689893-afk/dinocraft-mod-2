@@ -143,21 +143,7 @@ public class DinoNeedsEvents {
     public static void onWorldTick(TickEvent.LevelTickEvent event) {
         if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel serverLevel) {
             RedFlareItem.tickActiveFlares(serverLevel);
-         @SubscribeEvent
-    public static void onRightClickEmptyInVehicle(PlayerInteractEvent.RightClickEmpty event) {
-        Player player = event.getEntity();
-        if (player.level().isClientSide) {
-            if (player.getVehicle() instanceof JpJeepEntity jeep) {
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                        Minecraft.getInstance().setScreen(new JeepDashboardScreen(jeep))
-                );
-            } else if (player.getVehicle() instanceof GyrosphereEntity gyro) {
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                        Minecraft.getInstance().setScreen(new GyrosphereDashboardScreen(gyro))
-                );
-            }
-        }
-    }
+           }
         }
     }
 }
