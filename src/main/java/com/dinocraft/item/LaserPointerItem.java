@@ -35,7 +35,7 @@ public class LaserPointerItem extends Item {
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             Vec3 eye = player.getEyePosition();
             Vec3 look = player.getLookAngle();
-            Vec3 maxEnd = eye.add(look.scale(32.0D));
+            Vec3 maxEnd = eye.add(look.scale(48.0D));
 
             BlockHitResult hit = level.clip(new ClipContext(eye, maxEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
             Vec3 targetPoint = hit.getLocation();
@@ -48,12 +48,14 @@ public class LaserPointerItem extends Item {
             serverLevel.sendParticles(LASER_DOT, targetPoint.x, targetPoint.y + 0.1D, targetPoint.z, 8, 0.1D, 0.1D, 0.1D, 0);
 
             List<PathfinderMob> nearbyDinos = level.getEntitiesOfClass(PathfinderMob.class,
-                    new AABB(player.blockPosition()).inflate(24.0D),
+                    new AABB(player.blockPosition()).inflate(48.0D),
                     e -> e instanceof DinoNeedsGoal.DinoNeedsHandler);
 
             boolean repelMode = player.isShiftKeyDown();
             for (PathfinderMob dino : nearbyDinos) {
                 dino.setTarget(null);
+                dino.setLastHurtByMob(null);
+                dino.getLookControl().setLookAt(targetPoint.x, targetPoint.y, targetPoint.z);
                 if (repelMode) {
                     Vec3 away = dino.position().subtract(targetPoint).normalize();
                     Vec3 fleePos = dino.position().add(away.scale(12.0D));
