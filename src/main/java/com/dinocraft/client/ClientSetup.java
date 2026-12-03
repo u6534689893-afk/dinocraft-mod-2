@@ -1,5 +1,6 @@
 package com.dinocraft.client;
 
+import com.dinocraft.client.renderer.VehicleRenderers;
 import com.dinocraft.DinoCraft;
 import com.dinocraft.client.render.BrachiosaurusRenderer;
 import com.dinocraft.client.render.IndominusRexRenderer;
