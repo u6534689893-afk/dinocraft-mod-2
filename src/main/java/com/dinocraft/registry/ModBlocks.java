@@ -39,6 +39,24 @@ public class ModBlocks {
                     .strength(3.0F)
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 8)));
+        public static final RegistryObject<Block> ELECTRIC_FENCE = registerBlock("electric_fence",
+            () -> new ElectricFenceBlock(BlockBehaviour.Properties.of()
+                    .strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(state -> 4)));
+
+    public static final RegistryObject<Block> PARK_GATE = registerBlock("park_gate",
+            () -> new ParkGateBlock(BlockBehaviour.Properties.of()
+                    .strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
+
+    public static final RegistryObject<Block> DINO_LASER_REPELLER = registerBlock("dino_laser_repeller",
+            () -> new DinoLaserRepellerBlock(BlockBehaviour.Properties.of()
+                    .strength(3.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 10)));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
