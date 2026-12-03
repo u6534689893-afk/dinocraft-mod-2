@@ -21,7 +21,25 @@ public abstract class DinoGeoModel<T extends PathfinderMob & GeoEntity & DinoNee
             root.setScaleY(scale);
             root.setScaleZ(scale);
         }
+                int sleepTicks = animatable.getPersistentData().getInt("SleepTicks");
+        if (sleepTicks > 0) {
+            // Płynne opadanie na bok przez pierwsze 45 ticków (~2.2 sek.) i płynne wstawanie pod koniec
+            float fallProgress = Math.min(1.0F, (600 - sleepTicks + animationState.getPartialTick()) / 45.0F);
+            float wakeProgress = Math.min(1.0F, (sleepTicks - animationState.getPartialTick()) / 40.0F);
+            float collapse = Math.min(fallProgress, wakeProgress);
 
+            if (root != null) {
+                root.setRotZ(root.getRotZ() + (1.48F * collapse)); // Przewrócenie na bok (~85 stopni)
+                root.setPosY(root.getPosY() - (11.0F * collapse)); // Opadnięcie całego tułowia na ziemię
+            }
+            CoreGeoBone n1 = findFirstBone("neck1", "neck", "szyja");
+            CoreGeoBone hd = findFirstBone("head", "glowa");
+            CoreGeoBone tail = findFirstBone("tail1", "tail", "ogon");
+            if (n1 != null) n1.setRotX(n1.getRotX() - (0.35F * collapse));
+            if (hd != null) hd.setRotX(hd.getRotX() - (0.25F * collapse));
+            if (tail != null) tail.setRotX(tail.getRotX() - (0.30F * collapse));
+            return;
+        }
         boolean drinking = false;
         boolean eating = false;
         try {
