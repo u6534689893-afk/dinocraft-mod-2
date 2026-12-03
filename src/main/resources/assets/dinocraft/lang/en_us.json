@@ -17,5 +17,9 @@
   "item.dinocraft.dna_syringe": "Strzykawka DNA",
   "block.dinocraft.cage_monitor": "Monitor Klatki",
   "block.dinocraft.incubator_block": "Wylęgarka Jaj",
-  "block.dinocraft.dna_splicer": "Łącznik DNA (Hybrydy)"
+  "block.dinocraft.dna_splicer": "Łącznik DNA (Hybrydy)",
+  "block.dinocraft.electric_fence": "Ogrodzenie Elektryczne",
+  "block.dinocraft.park_gate": "Wielka Brama Wybiegu",
+  "block.dinocraft.dino_laser_repeller": "Wieżyczka Laserowa",
+  "item.dinocraft.laser_pointer_tool": "Ręczny Laser Kontrolny"
 }
