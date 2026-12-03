@@ -26,5 +26,9 @@
   "item.dinocraft.tranq_rifle": "Karabin Usypiający ACU",
   "item.dinocraft.shock_prod": "Paralizator Strażników",
   "block.dinocraft.containment_alarm": "Syrena Alarmowa Wyłomu",
-  "block.dinocraft.dino_feeder": "Automatyczny Podajnik Przynęty"
+  "block.dinocraft.dino_feeder": "Automatyczny Podajnik Przynęty",
+  "item.dinocraft.jp_jeep_item": "Jeep Safari Jurassic Park",
+  "item.dinocraft.gyrosphere_item": "Kula Żyroskopowa",
+  "item.dinocraft.acu_helmet": "Hełm Taktyczny ACU",
+  "item.dinocraft.acu_chestplate": "Kamizelka Strażnika ACU"
 }
