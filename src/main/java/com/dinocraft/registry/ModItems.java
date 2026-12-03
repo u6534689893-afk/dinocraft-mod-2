@@ -1,5 +1,6 @@
 package com.dinocraft.registry;
 
+import com.dinocraft.item.LaserPointerItem;
 import com.dinocraft.DinoCraft;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
