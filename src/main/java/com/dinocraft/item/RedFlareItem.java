@@ -55,7 +55,7 @@ public class RedFlareItem extends Item {
     }
 
     public static void tickActiveFlares(ServerLevel level) {
-        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.ZERO).inflate(48000000.0D),
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.ZERO).inflate(30000000.0D),
                 e -> e.getPersistentData().contains("FlareBurnTicks"))) {
             int left = item.getPersistentData().getInt("FlareBurnTicks") - 1;
             if (left <= 0) {
@@ -71,22 +71,16 @@ public class RedFlareItem extends Item {
 
             if (left % 10 == 0) {
                 List<PathfinderMob> predators = level.getEntitiesOfClass(PathfinderMob.class,
-                        item.getBoundingBox().inflate(32.0D),
+                        item.getBoundingBox().inflate(48.0D),
                         e -> e instanceof DinoNeedsGoal.DinoNeedsHandler);
-}
-
                 for (PathfinderMob dino : predators) {
                     if (dino.getPersistentData().getInt("SleepTicks") <= 0) {
                         dino.setTarget(null);
-                        dino.getNavigation().moveTo(item.getX(), item.getY(), item.getZ(), 1.35D);
-                if (dino.getPersistentData().getInt("SleepTicks") <= 0) {
-                        dino.setTarget(null);
                         dino.setLastHurtByMob(null);
                         dino.getNavigation().moveTo(item.getX(), item.getY(), item.getZ(), 1.45D);
-}
-
                     }
                 }
             }
         }
-     }
+    }
+}
