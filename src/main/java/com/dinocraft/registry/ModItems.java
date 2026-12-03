@@ -1,5 +1,8 @@
 package com.dinocraft.registry;
 
+import com.dinocraft.item.VehicleSpawnItem;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterials;
 import com.dinocraft.item.RedFlareItem;
 import com.dinocraft.item.ShockProdItem;
 import com.dinocraft.item.TranqRifleItem;
@@ -53,4 +56,15 @@ public class ModItems {
 
     public static final RegistryObject<Item> SHOCK_PROD = ITEMS.register("shock_prod",
             () -> new ShockProdItem(new Item.Properties().stacksTo(1)));
+        public static final RegistryObject<Item> JP_JEEP_ITEM = ITEMS.register("jp_jeep_item",
+            () -> new VehicleSpawnItem(ModEntities.JP_JEEP, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> GYROSPHERE_ITEM = ITEMS.register("gyrosphere_item",
+            () -> new VehicleSpawnItem(ModEntities.GYROSPHERE, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> ACU_HELMET = ITEMS.register("acu_helmet",
+            () -> new ArmorItem(ArmorMaterials.NETHERITE, ArmorItem.Type.HELMET, new Item.Properties()));
+
+    public static final RegistryObject<Item> ACU_CHESTPLATE = ITEMS.register("acu_chestplate",
+            () -> new ArmorItem(ArmorMaterials.NETHERITE, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
 }
