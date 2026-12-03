@@ -42,7 +42,7 @@ public class RedFlareItem extends Item {
 
             Vec3 look = player.getLookAngle();
             ItemEntity flareEntity = new ItemEntity(level, player.getX(), player.getEyeY() - 0.2D, player.getZ(), thrownStack);
-            flareEntity.setDeltaMovement(look.scale(0.85D).add(0, 0.2D, 0));
+            flareEntity.setDeltaMovement(look.scale(1.35D).add(0, 0.58D, 0));
             flareEntity.setPickUpDelay(600);
             flareEntity.setGlowingTag(true);
             flareEntity.getPersistentData().putInt("FlareBurnTicks", 600);
