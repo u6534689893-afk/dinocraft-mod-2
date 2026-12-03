@@ -91,4 +91,8 @@ save_png("src/main/resources/assets/dinocraft/textures/block/park_gate_open.png"
 save_png("src/main/resources/assets/dinocraft/textures/block/dino_laser_repeller.png", 16, 16, lambda x, y: (240, 30, 30, 255) if 6 <= x <= 9 and 6 <= y <= 9 else (65, 70, 80, 255))
 save_png("src/main/resources/assets/dinocraft/textures/block/containment_alarm.png", 16, 16, lambda x, y: (255, 25, 25, 255) if 4 <= x <= 11 and 4 <= y <= 11 else (45, 50, 58, 255))
 save_png("src/main/resources/assets/dinocraft/textures/block/dino_feeder.png", 16, 16, lambda x, y: (190, 60, 50, 255) if 4 <= x <= 11 and 5 <= y <= 12 else (85, 92, 100, 255))
+save_png("src/main/resources/assets/dinocraft/textures/item/jp_jeep_item.png", 16, 16, lambda x, y: (210, 35, 35, 255) if y in (7, 8) and 2 <= x <= 13 else ((220, 205, 165, 255) if 5 <= y <= 10 and 2 <= x <= 13 else ((30, 30, 35, 255) if y in (11, 12) and x in (3, 4, 11, 12) else (0, 0, 0, 0))))
+save_png("src/main/resources/assets/dinocraft/textures/item/gyrosphere_item.png", 16, 16, lambda x, y: (150, 225, 255, 220) if (x - 7.5)**2 + (y - 7.5)**2 <= 36 else (0, 0, 0, 0))
+save_png("src/main/resources/assets/dinocraft/textures/item/acu_helmet.png", 16, 16, lambda x, y: (45, 65, 110, 255) if 3 <= x <= 12 and 3 <= y <= 10 else (0, 0, 0, 0))
+save_png("src/main/resources/assets/dinocraft/textures/item/acu_chestplate.png", 16, 16, lambda x, y: (45, 65, 110, 255) if 3 <= x <= 12 and 3 <= y <= 13 else (0, 0, 0, 0))
 print("Wszystkie tekstury 32x32 i 16x16 wygenerowane!")
