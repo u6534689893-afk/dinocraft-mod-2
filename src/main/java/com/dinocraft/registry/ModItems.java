@@ -43,6 +43,14 @@ public class ModItems {
             () -> new ForgeSpawnEggItem(ModEntities.INDOMINUS_REX, 0xD8D8D8, 0xA01010, new Item.Properties()));
     public static final RegistryObject<Item> DNA_SYRINGE = ITEMS.register("dna_syringe",
             () -> new DnaSyringeItem(new Item.Properties().stacksTo(1)));
-        public static final RegistryObject<Item> LASER_POINTER_TOOL = ITEMS.register("laser_pointer_tool",
+    public static final RegistryObject<Item> LASER_POINTER_TOOL = ITEMS.register("laser_pointer_tool",
             () -> new LaserPointerItem(new Item.Properties().stacksTo(1)));
+        public static final RegistryObject<Item> RED_FLARE = ITEMS.register("red_flare",
+            () -> new RedFlareItem(new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> TRANQ_RIFLE = ITEMS.register("tranq_rifle",
+            () -> new TranqRifleItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> SHOCK_PROD = ITEMS.register("shock_prod",
+            () -> new ShockProdItem(new Item.Properties().stacksTo(1)));
 }
