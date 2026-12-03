@@ -25,5 +25,7 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.VELOCIRAPTOR.get(), VelociraptorRenderer::new);
         event.registerEntityRenderer(ModEntities.UTAHRAPTOR.get(), UtahraptorRenderer::new);
         event.registerEntityRenderer(ModEntities.INDOMINUS_REX.get(), IndominusRexRenderer::new);
+        event.registerEntityRenderer(ModEntities.JP_JEEP.get(), VehicleRenderers.JeepRenderer::new);
+        event.registerEntityRenderer(ModEntities.GYROSPHERE.get(), VehicleRenderers.GyrosphereRenderer::new);
     }
 }
