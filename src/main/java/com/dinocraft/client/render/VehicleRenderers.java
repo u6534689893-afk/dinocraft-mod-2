@@ -18,7 +18,7 @@ public class VehicleRenderers {
     private static final ResourceLocation WHITE_TEX = new ResourceLocation("minecraft", "textures/block/white_concrete.png");
     private static final ResourceLocation GLASS_TEX = new ResourceLocation("minecraft", "textures/block/light_blue_stained_glass.png");
 
-    public static class JeepRenderer extends EntityRenderer<JpJeepEntity> {
+        public static class JeepRenderer extends EntityRenderer<JpJeepEntity> {
         public JeepRenderer(EntityRendererProvider.Context ctx) {
             super(ctx);
         }
@@ -29,13 +29,60 @@ public class VehicleRenderers {
             poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
             VertexConsumer vc = buffer.getBuffer(RenderType.entitySolid(WHITE_TEX));
 
-            drawBox(poseStack, vc, light, -0.95F, 0.35F, -1.45F, 0.95F, 0.95F, 1.45F, 0.86F, 0.80F, 0.65F, 1.0F);
-            drawBox(poseStack, vc, light, -0.98F, 0.60F, -1.46F, 0.98F, 0.78F, 1.46F, 0.82F, 0.14F, 0.14F, 1.0F);
-            drawBox(poseStack, vc, light, -0.90F, 0.95F, 0.35F, 0.90F, 1.55F, 0.45F, 0.25F, 0.28F, 0.32F, 1.0F);
-            drawBox(poseStack, vc, light, -1.10F, 0.0F, 0.65F, -0.85F, 0.55F, 1.25F, 0.12F, 0.12F, 0.14F, 1.0F);
-            drawBox(poseStack, vc, light, 0.85F, 0.0F, 0.65F, 1.10F, 0.55F, 1.25F, 0.12F, 0.12F, 0.14F, 1.0F);
-            drawBox(poseStack, vc, light, -1.10F, 0.0F, -1.25F, -0.85F, 0.55F, -0.65F, 0.12F, 0.12F, 0.14F, 1.0F);
-            drawBox(poseStack, vc, light, 0.85F, 0.0F, -1.25F, 1.10F, 0.55F, -0.65F, 0.12F, 0.12F, 0.14F, 1.0F);
+            // 1. Podłoga i podwozie (ciemna stal)
+            drawBox(poseStack, vc, light, -0.92F, 0.36F, -1.65F, 0.92F, 0.52F, 1.72F, 0.18F, 0.19F, 0.21F, 1.0F);
+
+            // 2. Tylna paka i boki kabiny (szaro-beżowy lakier piaskowy jak na zdjęciu)
+            drawBox(poseStack, vc, light, -0.95F, 0.52F, -1.62F, -0.78F, 1.05F, 0.45F, 0.76F, 0.72F, 0.62F, 1.0F);
+            drawBox(poseStack, vc, light, 0.78F, 0.52F, -1.62F, 0.95F, 1.05F, 0.45F, 0.76F, 0.72F, 0.62F, 1.0F);
+            drawBox(poseStack, vc, light, -0.95F, 0.52F, -1.65F, 0.95F, 1.05F, -1.48F, 0.76F, 0.72F, 0.62F, 1.0F);
+
+            // 3. Maska silnika (z przodu, Z od 0.45 do 1.65)
+            drawBox(poseStack, vc, light, -0.92F, 0.52F, 0.45F, 0.92F, 1.08F, 1.65F, 0.76F, 0.72F, 0.62F, 1.0F);
+
+            // 4. Kultowe czerwono-pomarańczowe pasy Jurassic Park na masce, drzwiach i z tyłu!
+            drawBox(poseStack, vc, light, -0.96F, 0.53F, 0.38F, 0.96F, 1.09F, 0.78F, 0.85F, 0.18F, 0.12F, 1.0F);
+            drawBox(poseStack, vc, light, -0.96F, 0.53F, -1.15F, -0.77F, 1.06F, -0.82F, 0.85F, 0.18F, 0.12F, 1.0F);
+            drawBox(poseStack, vc, light, 0.77F, 0.53F, -1.15F, 0.96F, 1.06F, -0.82F, 0.85F, 0.18F, 0.12F, 1.0F);
+
+            // 5. Przednia szyba w czerwonej ramie z wycieraczkami (dokładnie jak na zdjęciu!)
+            drawBox(poseStack, vc, light, -0.92F, 1.08F, 0.42F, -0.80F, 1.68F, 0.54F, 0.85F, 0.18F, 0.12F, 1.0F);
+            drawBox(poseStack, vc, light, 0.80F, 1.08F, 0.42F, 0.92F, 1.68F, 0.54F, 0.85F, 0.18F, 0.12F, 1.0F);
+            drawBox(poseStack, vc, light, -0.92F, 1.58F, 0.42F, 0.92F, 1.70F, 0.54F, 0.85F, 0.18F, 0.12F, 1.0F);
+            drawBox(poseStack, vc, light, -0.92F, 1.08F, 0.42F, 0.92F, 1.18F, 0.54F, 0.85F, 0.18F, 0.12F, 1.0F);
+
+            // 6. Pałąki klatki bezpieczeństwa (rollbar) nad paką z tyłu jak w Wranglerze!
+            drawBox(poseStack, vc, light, -0.86F, 1.05F, -0.35F, -0.76F, 1.68F, -0.25F, 0.58F, 0.53F, 0.45F, 1.0F);
+            drawBox(poseStack, vc, light, 0.76F, 1.05F, -0.35F, 0.86F, 1.68F, -0.25F, 0.58F, 0.53F, 0.45F, 1.0F);
+            drawBox(poseStack, vc, light, -0.86F, 1.60F, -0.35F, 0.86F, 1.68F, -0.25F, 0.58F, 0.53F, 0.45F, 1.0F);
+            // Ukośne rury klatki do tyłu
+            drawBox(poseStack, vc, light, -0.85F, 1.05F, -1.55F, -0.77F, 1.58F, -1.45F, 0.58F, 0.53F, 0.45F, 1.0F);
+            drawBox(poseStack, vc, light, 0.77F, 1.05F, -1.55F, 0.85F, 1.58F, -1.45F, 0.58F, 0.53F, 0.45F, 1.0F);
+
+            // 7. Fotele w kabinie i kierownica
+            drawBox(poseStack, vc, light, -0.68F, 0.52F, -0.35F, -0.18F, 1.15F, -0.15F, 0.24F, 0.22F, 0.20F, 1.0F);
+            drawBox(poseStack, vc, light, 0.18F, 0.52F, -0.35F, 0.68F, 1.15F, -0.15F, 0.24F, 0.22F, 0.20F, 1.0F);
+            drawBox(poseStack, vc, light, 0.30F, 0.85F, 0.25F, 0.58F, 1.12F, 0.33F, 0.12F, 0.12F, 0.14F, 1.0F);
+
+            // 8. Przedni zderzak, wyciągarka i świecące reflektory!
+            drawBox(poseStack, vc, light, -1.02F, 0.38F, 1.65F, 1.02F, 0.54F, 1.84F, 0.16F, 0.16F, 0.18F, 1.0F);
+            int lampLight = entity.areHeadlightsOn() ? 15728880 : light;
+            drawBox(poseStack, vc, lampLight, -0.74F, 0.78F, 1.64F, -0.46F, 0.98F, 1.70F, 1.0F, 0.96F, 0.75F, 1.0F);
+            drawBox(poseStack, vc, lampLight, 0.46F, 0.78F, 1.64F, 0.74F, 0.98F, 1.70F, 1.0F, 0.96F, 0.75F, 1.0F);
+
+            // 9. 4 duże opony terenowe z CZERWONYMI felgami (jak na zdjęciu!) + koło zapasowe z tyłu!
+            float[][] wheels = {{-1.06F, 1.05F}, {0.82F, 1.05F}, {-1.06F, -1.05F}, {0.82F, -1.05F}};
+            for (float[] w : wheels) {
+                // Czarna opona
+                drawBox(poseStack, vc, light, w[0], 0.0F, w[1] - 0.38F, w[0] + 0.24F, 0.74F, w[1] + 0.38F, 0.10F, 0.10F, 0.12F, 1.0F);
+                // Czerwona felga w środku koła
+                float rimX1 = w[0] < 0 ? w[0] - 0.02F : w[0] + 0.04F;
+                float rimX2 = w[0] < 0 ? w[0] + 0.20F : w[0] + 0.26F;
+                drawBox(poseStack, vc, light, rimX1, 0.18F, w[1] - 0.20F, rimX2, 0.56F, w[1] + 0.20F, 0.85F, 0.16F, 0.12F, 1.0F);
+            }
+            // Koło zapasowe z tyłu Jeepa
+            drawBox(poseStack, vc, light, -0.36F, 0.48F, -1.84F, 0.36F, 1.18F, -1.64F, 0.10F, 0.10F, 0.12F, 1.0F);
+            drawBox(poseStack, vc, light, -0.18F, 0.66F, -1.86F, 0.18F, 1.00F, -1.63F, 0.85F, 0.16F, 0.12F, 1.0F);
 
             poseStack.popPose();
             super.render(entity, yaw, partialTicks, poseStack, buffer, light);
