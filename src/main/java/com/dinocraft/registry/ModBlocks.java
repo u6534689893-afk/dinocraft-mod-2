@@ -1,5 +1,8 @@
 package com.dinocraft.registry;
 
+import com.dinocraft.block.DinoLaserRepellerBlock;
+import com.dinocraft.block.ElectricFenceBlock;
+import com.dinocraft.block.ParkGateBlock;
 import com.dinocraft.DinoCraft;
 import com.dinocraft.block.CageMonitorBlock;
 import net.minecraft.world.item.BlockItem;
