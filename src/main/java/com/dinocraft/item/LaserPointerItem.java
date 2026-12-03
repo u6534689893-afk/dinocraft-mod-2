@@ -45,15 +45,25 @@ public class LaserPointerItem extends Item {
         super(properties);
     }
 
-    @Override
+        @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        if (player.isShiftKeyDown() && target instanceof PathfinderMob dino && target instanceof DinoNeedsGoal.DinoNeedsHandler) {
+        if (target instanceof PathfinderMob dino && target instanceof DinoNeedsGoal.DinoNeedsHandler) {
             if (!player.level().isClientSide) {
+                String dinoName = DinoBiology.getDinoID(dino);
+                if (dinoName.isEmpty()) dinoName = dino.getName().getString();
+                int train = dino.getPersistentData().getInt("TrainingLevel");
+
+                // Zwykły PPM (bez Shift) = Sprawdź aktualny poziom wyszkolenia!
+                if (!player.isShiftKeyDown()) {
+                    String rank = train >= 100 ? "§6ALFA (100%)" : (train >= 50 ? "§aWyszkolony (" + train + "%)" : "§ePoczątkujący (" + train + "%)");
+                    player.displayClientMessage(Component.literal("§7Dinozaur: §f" + dinoName + " §7| Trening: " + rank), true);
+                    return InteractionResult.SUCCESS;
+                }
+
+                // Shift + PPM = Sparuj lub odłącz od lasera
                 CompoundTag tag = stack.getOrCreateTag();
                 ListTag list = tag.getList("LinkedDinos", Tag.TAG_STRING);
                 String uuidStr = dino.getUUID().toString();
-                String dinoName = DinoBiology.getDinoID(dino);
-                if (dinoName.isEmpty()) dinoName = dino.getName().getString();
 
                 int foundIdx = -1;
                 for (int i = 0; i < list.size(); i++) {
@@ -71,7 +81,7 @@ public class LaserPointerItem extends Item {
                     list.add(StringTag.valueOf(uuidStr));
                     tag.put("LinkedDinos", list);
                     dino.getPersistentData().putUUID("OwnerUUID", player.getUUID());
-                    int train = Math.min(100, dino.getPersistentData().getInt("TrainingLevel") + 15);
+                    train = Math.min(100, train + 15);
                     dino.getPersistentData().putInt("TrainingLevel", train);
                     player.level().broadcastEntityEvent(dino, (byte) 7);
                     player.displayClientMessage(Component.literal("§aSparowano z laserem: §e" + dinoName + " §7(Trening: " + train + "%)"), true);
