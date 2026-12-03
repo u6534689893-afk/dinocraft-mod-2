@@ -1,5 +1,7 @@
 package com.dinocraft.registry;
 
+import com.dinocraft.block.ContainmentAlarmBlock;
+import com.dinocraft.block.DinoFeederBlock;
 import com.dinocraft.block.DinoLaserRepellerBlock;
 import com.dinocraft.block.ElectricFenceBlock;
 import com.dinocraft.block.ParkGateBlock;
@@ -57,6 +59,16 @@ public class ModBlocks {
                     .strength(3.0F)
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 10)));
+        public static final RegistryObject<Block> CONTAINMENT_ALARM = registerBlock("containment_alarm",
+            () -> new ContainmentAlarmBlock(BlockBehaviour.Properties.of()
+                    .strength(2.5F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> state.getValue(ContainmentAlarmBlock.POWERED) ? 15 : 2)));
+
+    public static final RegistryObject<Block> DINO_FEEDER = registerBlock("dino_feeder",
+            () -> new DinoFeederBlock(BlockBehaviour.Properties.of()
+                    .strength(3.0F)
+                    .sound(SoundType.METAL)));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
