@@ -1,5 +1,7 @@
 package com.dinocraft.events;
 
+import net.minecraft.world.entity.Entity;
+import java.util.UUID;
 import com.dinocraft.item.RedFlareItem;
 import com.dinocraft.network.DinoSyncPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -32,17 +34,47 @@ public class DinoNeedsEvents {
     @SubscribeEvent
     public static void onDinoTick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
-                int sleep = entity.getPersistentData().getInt("SleepTicks");
+                        int sleep = entity.getPersistentData().getInt("SleepTicks");
         if (sleep > 0) {
             entity.getPersistentData().putInt("SleepTicks", sleep - 1);
-            if (!entity.level().isClientSide && entity instanceof PathfinderMob mob) {
+            if (!entity.getPersistentData().contains("FrozenYaw")) {
+                entity.getPersistentData().putFloat("FrozenYaw", entity.getYRot());
+            }
+            float frozenYaw = entity.getPersistentData().getFloat("FrozenYaw");
+            entity.setYRot(frozenYaw);
+            entity.yRotO = frozenYaw;
+            if (entity instanceof PathfinderMob mob) {
+                mob.yBodyRot = frozenYaw;
+                mob.yBodyRotO = frozenYaw;
+                mob.yHeadRot = frozenYaw;
+                mob.yHeadRotO = frozenYaw;
                 mob.setTarget(null);
                 mob.setLastHurtByMob(null);
                 mob.getNavigation().stop();
                 mob.setDeltaMovement(0, mob.getDeltaMovement().y, 0);
             }
             return;
+        } else if (entity.getPersistentData().contains("FrozenYaw")) {
+            entity.getPersistentData().remove("FrozenYaw");
         }
+
+        if (!entity.level().isClientSide && entity instanceof PathfinderMob dino && dino.getPersistentData().hasUUID("SurroundTargetUUID")) {
+            UUID targetId = dino.getPersistentData().getUUID("SurroundTargetUUID");
+            Entity victim = ((ServerLevel) dino.level()).getEntity(targetId);
+            if (victim != null && victim.isAlive()) {
+                dino.setTarget(null);
+                int idx = dino.getPersistentData().getInt("SurroundAngleIdx");
+                int total = Math.max(1, dino.getPersistentData().getInt("SurroundTotal"));
+                double orbitAngle = ((2.0D * Math.PI * idx) / total) + (dino.tickCount * 0.03D);
+                double rx = victim.getX() + Math.cos(orbitAngle) * 4.5D;
+                double rz = victim.getZ() + Math.sin(orbitAngle) * 4.5D;
+                dino.getNavigation().moveTo(rx, victim.getY(), rz, 1.35D);
+                dino.getLookControl().setLookAt(victim, 30.0F, 30.0F);
+            } else {
+                dino.getPersistentData().remove("SurroundTargetUUID");
+            }
+        }
+
         if (!entity.level().isClientSide && entity instanceof DinoNeedsGoal.DinoNeedsHandler handler) {
         if (entity instanceof PathfinderMob dino) {
                 String species = dino.getType().getDescription().getString();
