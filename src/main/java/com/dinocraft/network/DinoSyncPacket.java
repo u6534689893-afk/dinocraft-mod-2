@@ -2,15 +2,11 @@ package com.dinocraft.network;
 
 import com.dinocraft.DinoCraft;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
-
-import java.util.function.Supplier;
 
 public class DinoSyncPacket {
     private static final String PROTOCOL = "1";
@@ -22,11 +18,13 @@ public class DinoSyncPacket {
     private final int entityId;
     private final float ageDays;
     private final float adultWeight;
+    private final int sleepTicks;
 
-    public DinoSyncPacket(int entityId, float ageDays, float adultWeight) {
+    public DinoSyncPacket(int entityId, float ageDays, float adultWeight, int sleepTicks) {
         this.entityId = entityId;
         this.ageDays = ageDays;
         this.adultWeight = adultWeight;
+        this.sleepTicks = sleepTicks;
     }
 
     public static void register() {
@@ -35,8 +33,9 @@ public class DinoSyncPacket {
                     buf.writeInt(msg.entityId);
                     buf.writeFloat(msg.ageDays);
                     buf.writeFloat(msg.adultWeight);
+                    buf.writeInt(msg.sleepTicks);
                 },
-                buf -> new DinoSyncPacket(buf.readInt(), buf.readFloat(), buf.readFloat()),
+                buf -> new DinoSyncPacket(buf.readInt(), buf.readFloat(), buf.readFloat(), buf.readInt()),
                 (msg, ctx) -> {
                     ctx.get().enqueueWork(() -> {
                         if (Minecraft.getInstance().level != null) {
@@ -44,6 +43,7 @@ public class DinoSyncPacket {
                             if (e != null) {
                                 e.getPersistentData().putFloat("AgeDays", msg.ageDays);
                                 e.getPersistentData().putFloat("AdultWeight", msg.adultWeight);
+                                e.getPersistentData().putInt("SleepTicks", msg.sleepTicks);
                             }
                         }
                     });
@@ -52,7 +52,11 @@ public class DinoSyncPacket {
     }
 
     public static void syncToClients(Entity entity, float ageDays, float adultWeight) {
+        syncToClients(entity, ageDays, adultWeight, entity.getPersistentData().getInt("SleepTicks"));
+    }
+
+    public static void syncToClients(Entity entity, float ageDays, float adultWeight, int sleepTicks) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity),
-                new DinoSyncPacket(entity.getId(), ageDays, adultWeight));
+                new DinoSyncPacket(entity.getId(), ageDays, adultWeight, sleepTicks));
     }
 }
