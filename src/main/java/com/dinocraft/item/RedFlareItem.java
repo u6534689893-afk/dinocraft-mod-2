@@ -89,5 +89,4 @@ public class RedFlareItem extends Item {
                 }
             }
         }
-    }
-}
+     }
