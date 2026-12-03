@@ -60,6 +60,12 @@ public class LaserPointerItem extends Item {
                     dino.getNavigation().moveTo(fleePos.x, fleePos.y, fleePos.z, 1.4D);
                 } else {
                     dino.getNavigation().moveTo(targetPoint.x, targetPoint.y, targetPoint.z, 1.25D);
+                                     if (!dino.getPersistentData().hasUUID("OwnerUUID") && dino.getRandom().nextInt(5) == 0) {
+                     dino.getPersistentData().putUUID("OwnerUUID", player.getUUID());
+                     serverLevel.broadcastEntityEvent(dino, (byte) 7);
+                     player.displayClientMessage(Component.literal("§aOswoiłeś dinozaura za pomocą lasera!"), true);
+                 }
+
                 }
             }
 
