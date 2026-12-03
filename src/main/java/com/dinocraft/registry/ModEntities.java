@@ -1,5 +1,7 @@
 package com.dinocraft.registry;
 
+import com.dinocraft.entity.vehicle.GyrosphereEntity;
+import com.dinocraft.entity.vehicle.JpJeepEntity;
 import com.dinocraft.DinoCraft;
 import com.dinocraft.entity.BrachiosaurusEntity;
 import com.dinocraft.entity.IndominusRexEntity;
@@ -52,4 +54,13 @@ public class ModEntities {
                     .sized(3.5f, 6.0f)
                     .clientTrackingRange(24)
                     .build("indominus_rex"));
+        public static final RegistryObject<EntityType<JpJeepEntity>> JP_JEEP =
+            ENTITIES.register("jp_jeep", () -> EntityType.Builder.of(JpJeepEntity::new, MobCategory.MISC)
+                    .sized(2.2F, 1.6F)
+                    .build("jp_jeep"));
+
+    public static final RegistryObject<EntityType<GyrosphereEntity>> GYROSPHERE =
+            ENTITIES.register("gyrosphere", () -> EntityType.Builder.of(GyrosphereEntity::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F)
+                    .build("gyrosphere"));
 }
