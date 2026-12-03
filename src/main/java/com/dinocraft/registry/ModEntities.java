@@ -61,6 +61,6 @@ public class ModEntities {
 
     public static final RegistryObject<EntityType<GyrosphereEntity>> GYROSPHERE =
             ENTITIES.register("gyrosphere", () -> EntityType.Builder.of(GyrosphereEntity::new, MobCategory.MISC)
-                    .sized(2.0F, 2.0F)
+                    .sized(3.2F, 3.5F)
                     .build("gyrosphere"));
 }
