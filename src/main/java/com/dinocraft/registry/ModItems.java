@@ -40,4 +40,6 @@ public class ModItems {
             () -> new ForgeSpawnEggItem(ModEntities.INDOMINUS_REX, 0xD8D8D8, 0xA01010, new Item.Properties()));
     public static final RegistryObject<Item> DNA_SYRINGE = ITEMS.register("dna_syringe",
             () -> new DnaSyringeItem(new Item.Properties().stacksTo(1)));
+        public static final RegistryObject<Item> LASER_POINTER_TOOL = ITEMS.register("laser_pointer_tool",
+            () -> new LaserPointerItem(new Item.Properties().stacksTo(1)));
 }
