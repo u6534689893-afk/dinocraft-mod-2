@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
 public class VehicleRenderers {
@@ -28,13 +29,9 @@ public class VehicleRenderers {
             poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
             VertexConsumer vc = buffer.getBuffer(RenderType.entitySolid(WHITE_TEX));
 
-            // Podwozie i karoseria (beżowy piaskowy kolor Jurassic Park)
             drawBox(poseStack, vc, light, -0.95F, 0.35F, -1.45F, 0.95F, 0.95F, 1.45F, 0.86F, 0.80F, 0.65F, 1.0F);
-            // Czerwony pas wzdłuż maski i boków
             drawBox(poseStack, vc, light, -0.98F, 0.60F, -1.46F, 0.98F, 0.78F, 1.46F, 0.82F, 0.14F, 0.14F, 1.0F);
-            // Przednia szyba i rama
             drawBox(poseStack, vc, light, -0.90F, 0.95F, 0.35F, 0.90F, 1.55F, 0.45F, 0.25F, 0.28F, 0.32F, 1.0F);
-            // 4 czarne koła terenowe
             drawBox(poseStack, vc, light, -1.10F, 0.0F, 0.65F, -0.85F, 0.55F, 1.25F, 0.12F, 0.12F, 0.14F, 1.0F);
             drawBox(poseStack, vc, light, 0.85F, 0.0F, 0.65F, 1.10F, 0.55F, 1.25F, 0.12F, 0.12F, 0.14F, 1.0F);
             drawBox(poseStack, vc, light, -1.10F, 0.0F, -1.25F, -0.85F, 0.55F, -0.65F, 0.12F, 0.12F, 0.14F, 1.0F);
@@ -59,14 +56,74 @@ public class VehicleRenderers {
         public void render(GyrosphereEntity entity, float yaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int light) {
             poseStack.pushPose();
             poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
+            float radius = 1.72F; // Średnica 3.44 bloka (wysokość 3.5 bloka — głowa w pełni w środku!)
+            float centerY = 1.75F;
 
-            // Wewnętrzny ciemny fotel pasażera
             VertexConsumer solid = buffer.getBuffer(RenderType.entitySolid(WHITE_TEX));
-            drawBox(poseStack, solid, light, -0.45F, 0.25F, -0.45F, 0.45F, 0.85F, 0.45F, 0.20F, 0.22F, 0.26F, 1.0F);
 
-            // Zewnętrzna przezroczysta sfera pancerna
+            // 1. Srebrna podłoga i podstawa żyroskopu w środku
+            drawBox(poseStack, solid, light, -0.95F, 0.35F, -0.85F, 0.95F, 0.55F, 0.85F, 0.65F, 0.70F, 0.76F, 1.0F);
+
+            // 2. Dwa niebiesko-czarne fotele kubełkowe jak na zdjęciu z Jurassic World!
+            for (float side : new float[]{-0.45F, 0.45F}) {
+                // Siedzisko niebieskie
+                drawBox(poseStack, solid, light, side - 0.28F, 0.55F, -0.35F, side + 0.28F, 0.72F, 0.25F, 0.10F, 0.48F, 0.92F, 1.0F);
+                // Oparcie niebieskie
+                drawBox(poseStack, solid, light, side - 0.26F, 0.72F, -0.38F, side + 0.26F, 1.48F, -0.22F, 0.10F, 0.48F, 0.92F, 1.0F);
+                // Czarne wstawki i zagłówek
+                drawBox(poseStack, solid, light, side - 0.16F, 0.85F, -0.21F, side + 0.16F, 1.35F, -0.18F, 0.14F, 0.16F, 0.20F, 1.0F);
+                drawBox(poseStack, solid, light, side - 0.15F, 1.50F, -0.36F, side + 0.15F, 1.72F, -0.22F, 0.18F, 0.20F, 0.24F, 1.0F);
+            }
+
+            // 3. Tablica Rozdzielcza i podświetlony ekran sterowania przed graczem!
+            drawBox(poseStack, solid, light, -0.82F, 0.75F, 0.55F, 0.82F, 1.05F, 0.85F, 0.16F, 0.20F, 0.26F, 1.0F);
+            // Świecący niebiesko-turkusowy ekran na tablicy rozdzielczej
+            drawBox(poseStack, solid, 15728880, -0.55F, 0.88F, 0.52F, 0.55F, 1.12F, 0.56F, 0.10F, 0.85F, 1.0F, 1.0F);
+            // Środkowy drążek sterowniczy (joystick)
+            drawBox(poseStack, solid, light, -0.06F, 0.55F, 0.15F, 0.06F, 0.95F, 0.27F, 0.22F, 0.25F, 0.30F, 1.0F);
+
+            // 4. Obracające się boczne obręcze żyroskopu (24 segmenty koła po lewej i prawej stronie!)
+            int ringSegs = 24;
+            for (int i = 0; i < ringSegs; i++) {
+                float a1 = (float) (2.0 * Math.PI * i / ringSegs) + (entity.wheelSpin * 0.05F);
+                float a2 = (float) (2.0 * Math.PI * (i + 1) / ringSegs) + (entity.wheelSpin * 0.05F);
+                float y1 = centerY + Mth.sin(a1) * (radius - 0.04F);
+                float z1 = Mth.cos(a1) * (radius - 0.04F);
+                float y2 = centerY + Mth.sin(a2) * (radius - 0.04F);
+                float z2 = Mth.cos(a2) * (radius - 0.04F);
+
+                drawBox(poseStack, solid, light, -1.08F, Math.min(y1, y2) - 0.06F, Math.min(z1, z2) - 0.06F,
+                        -0.96F, Math.max(y1, y2) + 0.06F, Math.max(z1, z2) + 0.06F, 0.72F, 0.78F, 0.85F, 1.0F);
+                drawBox(poseStack, solid, light, 0.96F, Math.min(y1, y2) - 0.06F, Math.min(z1, z2) - 0.06F,
+                        1.08F, Math.max(y1, y2) + 0.06F, Math.max(z1, z2) + 0.06F, 0.72F, 0.78F, 0.85F, 1.0F);
+            }
+
+            // 5. Prawdziwa okrągła szklana Sfera 3D (12 pasów szerokości x 20 segmentów obwodu!)
             VertexConsumer glass = buffer.getBuffer(RenderType.entityTranslucent(GLASS_TEX));
-            drawBox(poseStack, glass, light, -0.95F, 0.05F, -0.95F, 0.95F, 1.95F, 0.95F, 0.75F, 0.92F, 1.0F, 0.45F);
+            Matrix4f mat = poseStack.last().pose();
+            int stacks = 12;
+            int slices = 20;
+            for (int i = 0; i < stacks; i++) {
+                float phi1 = (float) (-Math.PI / 2.0 + Math.PI * i / stacks);
+                float phi2 = (float) (-Math.PI / 2.0 + Math.PI * (i + 1) / stacks);
+                float r1 = Mth.cos(phi1) * radius;
+                float y1 = centerY + Mth.sin(phi1) * radius;
+                float r2 = Mth.cos(phi2) * radius;
+                float y2 = centerY + Mth.sin(phi2) * radius;
+
+                for (int j = 0; j < slices; j++) {
+                    float th1 = (float) (2.0 * Math.PI * j / slices);
+                    float th2 = (float) (2.0 * Math.PI * (j + 1) / slices);
+
+                    float x11 = r1 * Mth.cos(th1), z11 = r1 * Mth.sin(th1);
+                    float x12 = r1 * Mth.cos(th2), z12 = r1 * Mth.sin(th2);
+                    float x22 = r2 * Mth.cos(th2), z22 = r2 * Mth.sin(th2);
+                    float x21 = r2 * Mth.cos(th1), z21 = r2 * Mth.sin(th1);
+
+                    quad(glass, mat, light, x11, y1, z11, x12, y1, z12, x22, y2, z22, x21, y2, z21,
+                            Mth.cos(th1), Mth.sin(phi1), Mth.sin(th1), 0.72F, 0.90F, 1.0F, 0.36F);
+                }
+            }
 
             poseStack.popPose();
             super.render(entity, yaw, partialTicks, poseStack, buffer, light);
