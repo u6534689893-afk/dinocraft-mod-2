@@ -21,5 +21,10 @@
   "block.dinocraft.electric_fence": "Ogrodzenie Elektryczne",
   "block.dinocraft.park_gate": "Wielka Brama Wybiegu",
   "block.dinocraft.dino_laser_repeller": "Wieżyczka Laserowa",
-  "item.dinocraft.laser_pointer_tool": "Ręczny Laser Kontrolny"
+  "item.dinocraft.laser_pointer_tool": "Ręczny Laser Kontrolny",
+  "item.dinocraft.red_flare": "Czerwona Flara Ostrzegawcza",
+  "item.dinocraft.tranq_rifle": "Karabin Usypiający ACU",
+  "item.dinocraft.shock_prod": "Paralizator Strażników",
+  "block.dinocraft.containment_alarm": "Syrena Alarmowa Wyłomu",
+  "block.dinocraft.dino_feeder": "Automatyczny Podajnik Przynęty"
 }
