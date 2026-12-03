@@ -1,5 +1,9 @@
 package com.dinocraft.events;
 
+import com.dinocraft.item.RedFlareItem;
+import com.dinocraft.network.DinoSyncPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraftforge.event.TickEvent;
 import com.dinocraft.entity.DinoBiology;
 import com.dinocraft.entity.DinoNeedsGoal;
 import com.dinocraft.registry.ModItems;
@@ -35,6 +39,16 @@ public class DinoNeedsEvents {
                 DinoBiology.initIfNeeded(dino, species, 10.0F, adultW);
                 boolean eating = HAND_EAT_TIMERS.containsKey(dino);
                 DinoBiology.tickBiology(dino, eating, false);
+                            int sleep = dino.getPersistentData().getInt("SleepTicks");
+                if (sleep > 0) {
+                    dino.getPersistentData().putInt("SleepTicks", sleep - 1);
+                    dino.setTarget(null);
+                    dino.getNavigation().stop();
+                    if (sleep % 10 == 1) {
+                        DinoSyncPacket.syncToClients(dino, DinoBiology.getAgeDays(dino), dino.getPersistentData().getFloat("AdultWeight"), sleep - 1);
+                    }
+                    return;
+                }
             }
 
             Integer ticks = HAND_EAT_TIMERS.get(entity);
@@ -83,6 +97,12 @@ public class DinoNeedsEvents {
             }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.sidedSuccess(dino.level().isClientSide));
+        }
+    }
+        @SubscribeEvent
+    public static void onWorldTick(TickEvent.LevelTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel serverLevel) {
+            RedFlareItem.tickActiveFlares(serverLevel);
         }
     }
 }
